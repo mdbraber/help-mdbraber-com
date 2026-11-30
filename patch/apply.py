@@ -41,7 +41,7 @@ def main():
     common = src / "src/common.rs"
     sub_once(common,
              r'^(pub fn check_software_update\(\) \{\n    )if is_custom_client\(\) \{$',
-             r'\1// rustdesk-help: no update check, see patch/apply.py\n    if true || is_custom_client() {')
+             r'\1// help-mdbraber-com: no update check, see patch/apply.py\n    if true || is_custom_client() {')
 
 
 if __name__ == "__main__":

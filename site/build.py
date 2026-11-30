@@ -3,7 +3,7 @@
 
 Run with: python3 -I site/build.py [output-dir]   (default: ./public)
 Env: GH_TOKEN (optional, avoids GitHub's rate limit), GITHUB_REPOSITORY
-     (default mdbraber/rustdesk-help).
+     (default mdbraber/help-mdbraber-com).
 
 - Mac and Android: this repository's latest release (RustDesk built with
   the server inside) when it has that platform's file; otherwise the
@@ -18,7 +18,7 @@ import base64, hashlib, html, json, os, re, shutil, sys, urllib.request
 
 HOST = "rustdesk.nedworks.org"
 KEY = "kSqfVgZGwOHx2yoFdJGkNS3H5mCg6UF40aeBFyx3P8M="
-REPO = os.environ.get("GITHUB_REPOSITORY", "mdbraber/rustdesk-help")
+REPO = os.environ.get("GITHUB_REPOSITORY", "mdbraber/help-mdbraber-com")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "public")
@@ -32,7 +32,7 @@ def config_string():
 
 
 def request(url, accept="application/vnd.github+json"):
-    h = {"Accept": accept, "User-Agent": "rustdesk-help-page"}
+    h = {"Accept": accept, "User-Agent": "help-mdbraber-com-page"}
     if os.environ.get("GH_TOKEN") and url.startswith("https://api.github.com/"):
         h["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
     return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=300)

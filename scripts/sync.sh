@@ -55,9 +55,9 @@ git init -q -b "$branch"
 # -f: RustDesk tracks files that its own .gitignore matches (app icons,
 # for example); the clone holds only tracked files, so add everything.
 git add -A -f
-git -c user.name="rustdesk-help" -c user.email="rustdesk-help@users.noreply.github.com" commit -q \
+git -c user.name="help-mdbraber-com" -c user.email="help-mdbraber-com@users.noreply.github.com" commit -q \
   -m "RustDesk $VERSION with the ID server rustdesk.nedworks.org" \
-  -m "Official source: rustdesk/rustdesk $VERSION ($upstream), libs/hbb_common at rustdesk/hbb_common $hbb. Changes: patch/apply.py and scripts/trim-workflow.sh of rustdesk-help."
+  -m "Official source: rustdesk/rustdesk $VERSION ($upstream), libs/hbb_common at rustdesk/hbb_common $hbb. Changes: patch/apply.py and scripts/trim-workflow.sh of help-mdbraber-com."
 push_args=(-q)
 [ "$FORCE" = true ] && push_args+=(--force)
 git push "${push_args[@]}" "$REMOTE" "HEAD:refs/heads/$branch"
