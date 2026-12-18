@@ -29,6 +29,17 @@ def sub_once(path, pattern, repl):
     print(f"patched {path}")
 
 
+def sub_optional(path, pattern, repl):
+    """Like sub_once, but silently does nothing when the pattern is absent."""
+    text = path.read_text(encoding="utf-8")
+    new, n = re.subn(pattern, repl, text, flags=re.M)
+    if n:
+        path.write_text(new, encoding="utf-8")
+        print(f"patched {path} ({n} match(es))")
+    else:
+        print(f"no match in {path} for optional patch; leaving as is")
+
+
 def main():
     src = Path(sys.argv[1])
     config = src / "libs/hbb_common/src/config.rs"
@@ -42,6 +53,14 @@ def main():
     sub_once(common,
              r'^(pub fn check_software_update\(\) \{\n    )if is_custom_client\(\) \{$',
              r'\1// help-mdbraber-com: no update check, see patch/apply.py\n    if true || is_custom_client() {')
+
+    # The macOS CI job needs brew's llvm for nothing (bindgen uses Xcode's
+    # libclang), and on Intel runners brew builds llvm from source for hours
+    # and then fails the job. Drop llvm from the brew install line. Optional:
+    # once upstream 1.5.6+ ships without llvm, this becomes a no-op.
+    fb = src / ".github/workflows/flutter-build.yml"
+    if fb.exists():
+        sub_optional(fb, r'^(\s*)brew install llvm create-dmg$', r'\1brew install create-dmg')
 
 
 if __name__ == "__main__":
