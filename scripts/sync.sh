@@ -58,7 +58,12 @@ git add -A -f
 git -c user.name="help-mdbraber-com" -c user.email="help-mdbraber-com@users.noreply.github.com" commit -q \
   -m "RustDesk $VERSION with the ID server rustdesk.nedworks.org" \
   -m "Official source: rustdesk/rustdesk $VERSION ($upstream), libs/hbb_common at rustdesk/hbb_common $hbb. Changes: patch/apply.py and scripts/trim-workflow.sh of help-mdbraber-com."
+# Push through this checkout, the only place with credentials: it is run by
+# .github/workflows/sync.yml, whose checkout keeps them (SYNC_TOKEN) in the
+# local config of this repo; the fresh repository in $work has none, so
+# pushing from there would fail.
+git -C "$here" fetch -q "$work/src" HEAD
 push_args=(-q)
 [ "$FORCE" = true ] && push_args+=(--force)
-git push "${push_args[@]}" "$REMOTE" "HEAD:refs/heads/$branch"
+git -C "$here" push "${push_args[@]}" "$REMOTE" "FETCH_HEAD:refs/heads/$branch"
 echo "pushed $branch; the build starts on GitHub"
